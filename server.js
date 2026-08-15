@@ -16,7 +16,7 @@ const supabase = createClient(
 
 const TWO_FACTOR_API_KEY = process.env.TWO_FACTOR_API_KEY;
 
-// 1. ENDPOINT: Send OTP (Using your approved custom template)
+// 1. ENDPOINT: Send OTP
 app.post('/api/send-otp', async (req, res) => {
     const { phone } = req.body;
 
@@ -25,8 +25,8 @@ app.post('/api/send-otp', async (req, res) => {
     }
 
     try {
-        // Appended your approved 'tth_otp_login' template name to force SMS delivery
-        const url = `https://2factor.in/API/V1/${TWO_FACTOR_API_KEY}/SMS/${phone}/AUTOGEN/tth_otp_login`;
+        // FIXED: Added '+91' prefix required by 2Factor when using custom templates
+        const url = `https://2factor.in/API/V1/${TWO_FACTOR_API_KEY}/SMS/+91${phone}/AUTOGEN/tth_otp_login`;
         const response = await axios.get(url);
 
         if (response.data.Status === 'Success') {
