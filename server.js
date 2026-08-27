@@ -26,7 +26,8 @@ app.post('/api/send-otp', async (req, res) => {
 
     try {
         // FIXED: Added '+91' prefix required by 2Factor when using custom templates
-        const url = `https://2factor.in/API/V1/${TWO_FACTOR_API_KEY}/SMS/+91${phone}/AUTOGEN/tth_otp_login`;
+       // Change this line in your backend (server.js):
+const url = `https://2factor.in/API/V1/${TWO_FACTOR_API_KEY}/SMS/+91${phone}/AUTOGEN`;
         const response = await axios.get(url);
 
         if (response.data.Status === 'Success') {
